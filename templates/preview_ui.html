@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="dashboard">
+  <div class="hero-card">
+    <h1>Hello, Explorer</h1>
+    <p>Preview of GlobeTrotter UI for screenshots and demos.</p>
+    <div class="countdown">
+      <span>Goa Getaway</span>
+      <strong>5 days to go</strong>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="feature-card">
+      <h3>Plan a Trip</h3>
+      <p>Create a destination-based itinerary with intelligent budget estimates.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Trip History</h3>
+      <p>View your completed and upcoming adventures at a glance.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Plan by Budget</h3>
+      <p>Discover destinations that fit your budget and stay duration.</p>
+    </div>
+  </div>
+
+  <section class="planner">
+    <div class="planner-header">
+      <h2>Plan a Trip by Destination (Preview)</h2>
+    </div>
+    <div class="planner-layout">
+      <div class="planner-left">
+        <div class="form-group">
+          <label>Trip Name</label>
+          <input type="text" value="Delhi–Agra Weekend" disabled>
+        </div>
+        <div class="form-group">
+          <label>Starting Location</label>
+          <input type="text" value="New Delhi, India" disabled>
+        </div>
+        <div class="form-inline">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" value="2026-01-10" disabled>
+          </div>
+          <div class="form-group">
+            <label>Days</label>
+            <input type="number" value="2" disabled>
+          </div>
+        </div>
+        <div class="summary-card">
+          <h3>Sample Estimate</h3>
+          <p>Total distance: <strong>460 km</strong></p>
+          <p>Travel: ₹3,700 • Food: ₹1,600 • Stay: ₹4,000</p>
+          <p>Total budget: <strong>₹9,300</strong></p>
+        </div>
+      </div>
+      <div class="planner-right">
+        <div class="map-container"></div>
+      </div>
+    </div>
+  </section>
+</section>
+{% endblock %}

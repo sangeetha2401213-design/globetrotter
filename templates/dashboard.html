@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="dashboard">
+  <div class="hero-card">
+    <h1>Hello, {{ username }}</h1>
+    <p>Plan smarter, travel better with GlobeTrotter.</p>
+    {% if countdown_trip %}
+      <div class="countdown">
+        <span>{{ countdown_trip.trip_name }}</span>
+        <strong>{{ days_left }} days to go</strong>
+      </div>
+    {% else %}
+      <p>No upcoming trips yet. Start planning!</p>
+    {% endif %}
+  </div>
+
+  <div class="grid-3">
+    <div class="feature-card" onclick="window.location='{{ url_for('plan_destination') }}'">
+      <h3>Plan a Trip</h3>
+      <p>Create a destination-based smart itinerary.</p>
+    </div>
+    <div class="feature-card" onclick="window.location='{{ url_for('trip_history') }}'">
+      <h3>Trip History</h3>
+      <p>Review your past and saved plans.</p>
+    </div>
+    <div class="feature-card" onclick="window.location='{{ url_for('plan_budget') }}'">
+      <h3>Plan by Budget</h3>
+      <p>Find places that fit your wallet.</p>
+    </div>
+  </div>
+
+  <section class="trip-lists">
+    <h2>Upcoming Trips</h2>
+    <div class="card-list">
+      {% for t in upcoming %}
+      <article class="trip-card">
+        <h4>{{ t.trip_name }}</h4>
+        <p>{{ t.trip_date }} • {{ t.days }} days</p>
+        <p>Total budget: ₹{{ t.total_budget }}</p>
+      </article>
+      {% else %}
+      <p>No upcoming trips.</p>
+      {% endfor %}
+    </div>
+
+    <h2>Completed Trips</h2>
+    <div class="card-list">
+      {% for t in completed %}
+      <article class="trip-card completed">
+        <h4>{{ t.trip_name }}</h4>
+        <p>{{ t.trip_date }} • {{ t.days }} days</p>
+        <p>Total budget: ₹{{ t.total_budget }}</p>
+      </article>
+      {% else %}
+      <p>No completed trips yet.</p>
+      {% endfor %}
+    </div>
+  </section>
+</section>
+{% endblock %}

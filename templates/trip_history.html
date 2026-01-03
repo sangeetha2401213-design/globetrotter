@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="history">
+  <h2>Your Trips</h2>
+  <div class="card-list">
+    {% for t in trips %}
+    <article class="trip-card {{ 'completed' if t.status == 'completed' }}">
+      <h3>{{ t.trip_name }}</h3>
+      <p>{{ t.trip_date }} • {{ t.days }} days</p>
+      <p>Budget: ₹{{ t.total_budget }}</p>
+      <p>Status: {{ t.status }}</p>
+    </article>
+    {% else %}
+    <p>No trips found.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

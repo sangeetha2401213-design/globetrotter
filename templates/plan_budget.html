@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="planner">
+  <h2>Plan a Trip by Budget</h2>
+
+  <div class="planner-layout">
+    <div class="planner-left">
+      <form id="budget-form">
+        <div class="form-group">
+          <label>Starting Location</label>
+          <input type="text" id="budget_start_location" name="start_location" placeholder="Detecting current location...">
+        </div>
+        <div class="form-group">
+          <label>Total Budget (₹)</label>
+          <input type="number" name="budget" min="1000" required>
+        </div>
+        <div class="form-group">
+          <label>Number of Days</label>
+          <input type="number" name="days" min="1" required>
+        </div>
+        <button type="button" class="btn-primary" id="suggest_destinations">Suggest Destinations</button>
+      </form>
+      <div id="budget-suggestions" class="card-list"></div>
+    </div>
+    <div class="planner-right">
+      <div id="map-budget" class="map-container"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

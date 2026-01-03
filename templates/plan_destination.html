@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="planner">
+  <div class="planner-header">
+    <h2>Plan a Trip by Destination</h2>
+  </div>
+
+  <div class="planner-layout">
+    <div class="planner-left">
+      <form id="destination-form">
+        <div class="form-group">
+          <label>Trip Name</label>
+          <input type="text" name="trip_name" required>
+        </div>
+        <div class="form-group">
+          <label>Starting Location</label>
+          <input type="text" id="start_location" name="start_location" placeholder="Detecting current location...">
+        </div>
+        <div class="form-group">
+          <label>Destination (City / Country)</label>
+          <input type="text" name="destination" required>
+        </div>
+        <div class="form-inline">
+          <div class="form-group">
+            <label>Date of Trip</label>
+            <input type="date" name="trip_date" required>
+          </div>
+          <div class="form-group">
+            <label>Number of Days</label>
+            <input type="number" name="days" min="1" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Select Tourist Places</label>
+          <select id="places-dropdown" multiple></select>
+          <small>Hold Ctrl/Cmd to select multiple.</small>
+        </div>
+
+        <div class="form-group">
+          <label>Add Custom Place</label>
+          <div class="inline">
+            <input type="text" id="custom_place_input" placeholder="Custom place name">
+            <button type="button" class="btn-secondary" id="add_custom_place">Add</button>
+          </div>
+        </div>
+
+        <div id="selected-places"></div>
+
+        <button type="button" class="btn-primary" id="calculate_trip">Calculate Trip</button>
+        <button type="button" class="btn-outline" id="save_trip" disabled>Save Trip</button>
+      </form>
+
+      <div id="trip-summary" class="summary-card hidden"></div>
+    </div>
+
+    <div class="planner-right">
+      <div id="map" class="map-container"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
